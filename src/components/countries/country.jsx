@@ -1,12 +1,21 @@
-import React from 'react';
-
-const Country = () => {
-    return (
-        <div>
-            <h2>Hello js Kemon aso tomra </h2>
-            
-        </div>
-    );
+import React, { use } from 'react';
+import Countri from '../singlecountry/countri';
+import './countries.css'
+const Country = ({ CountiesPromise }) => {
+    const countriesData=use(CountiesPromise);
+    const countries=countriesData.countries;
+    console.log(countries);
+    
+  return (
+    <div>
+      <h2>Total Countries : {countries.length} </h2>
+      <div className="countries">
+        {countries.map((country) => (
+          <Countri key={country.cca3.cca3} country={country}></Countri>
+        ))}
+      </div>
+    </div>
+  );
 };
 
 export default Country;
